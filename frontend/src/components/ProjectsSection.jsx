@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import BoutiqueImage from './BoutiqueImage';
 import DetailBadge from './DetailBadge';
 import ScrollReveal from './ScrollReveal';
+import ScrollItem from './ScrollItem';
 
 const SPAN_CLASSES = [
   'lg:col-span-6',
@@ -61,8 +62,12 @@ export default function ProjectsSection({ projects, loading, error }) {
       {!loading && !error && projects.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-14 gap-x-8 items-start">
           {projects.slice(0, 4).map((project, index) => (
-            <div
+            <ScrollItem
+              as="div"
               key={project._id || project.slug}
+              delay={(index % 4) * 0.1}
+              depth={90}
+              tilt={index % 2 === 0 ? 'left' : 'right'}
               className={SPAN_CLASSES[index % SPAN_CLASSES.length]}
             >
               <Link to={`/projects/${project.slug}`} className="group block space-y-4">
@@ -97,7 +102,7 @@ export default function ProjectsSection({ projects, loading, error }) {
                   </div>
                 </div>
               </Link>
-            </div>
+            </ScrollItem>
           ))}
         </div>
       )}

@@ -5,6 +5,7 @@ import { resolveImageUrl } from '../api/client';
 import { useFittingBag } from '../context/FittingBagContext';
 import DetailBadge from './DetailBadge';
 import ScrollReveal from './ScrollReveal';
+import ScrollItem from './ScrollItem';
 
 export default function ServicesSection({ services, loading, error }) {
   const { items, addItem, removeItem } = useFittingBag();
@@ -64,8 +65,12 @@ export default function ServicesSection({ services, loading, error }) {
             const isLoweredCard = index % 2 === 1;
 
             return (
-              <article
+              <ScrollItem
+                as="article"
                 key={service._id || service.slug}
+                delay={(index % 4) * 0.1}
+                depth={72}
+                tilt={index % 2 === 0 ? 'left' : 'right'}
                 className={`w-[78vw] sm:w-[45vw] lg:w-[23.2%] shrink-0 snap-start group transition-transform duration-300 p-3.5 sm:p-4 border-2 border-[#3F1D38] ${
                   isLoweredCard
                     ? 'mt-10 sm:mt-14 lg:mt-20 bg-[#F0A87A] text-[#FBF3E8]'
@@ -183,7 +188,7 @@ export default function ServicesSection({ services, loading, error }) {
                     )}
                   </button>
                 </div>
-              </article>
+              </ScrollItem>
             );
           })}
         </div>

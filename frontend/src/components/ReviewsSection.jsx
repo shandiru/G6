@@ -1,8 +1,10 @@
 // Masonry 3-column poster-wall social proof section styled in Midnight Ink, Alabaster Silk, and Royal Peacock Teal.
 import { Star } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { api, getErrorMessage } from '../api/client';
 import ScrollReveal from './ScrollReveal';
+import ScrollItem from './ScrollItem';
 
 const ROTATION_CLASSES = ['lg:rotate-1', 'lg:-rotate-1', 'lg:rotate-2', 'lg:-rotate-2'];
 
@@ -51,15 +53,16 @@ export default function ReviewsSection({ reviews, loading }) {
       className="py-20 sm:py-28 px-5 sm:px-8 border-b-2 border-[#F0A87A] bg-[#3F1D38] text-[#FBF3E8]"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
-        <div>
+        <ScrollItem as="div" depth={38} tilt="left" className="space-y-3">
           <span className="inline-block bg-[#F0A87A] text-[#FBF3E8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest">
             04 // CLIENT NOTES WALL
           </span>
           <h2 className="font-display text-5xl sm:text-7xl uppercase text-[#FBF3E8] tracking-tighter leading-[0.85] mt-3">
             AFTER THE FINAL FITTING
           </h2>
-        </div>
+        </ScrollItem>
 
+        <ScrollItem as="div" delay={0.16} depth={28} tilt="right" className="self-start sm:self-auto">
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
@@ -67,6 +70,7 @@ export default function ReviewsSection({ reviews, loading }) {
         >
           {showForm ? 'CLOSE REVIEW FORM' : 'POST A CLIENT NOTE'}
         </button>
+        </ScrollItem>
       </div>
 
       {loading && (
@@ -90,8 +94,13 @@ export default function ReviewsSection({ reviews, loading }) {
             const rotateClass = ROTATION_CLASSES[idx % ROTATION_CLASSES.length];
 
             return (
-              <article
+              <ScrollItem
+                as="article"
                 key={review._id || review.customerName + idx}
+                delay={(idx % 3) * 0.12}
+                duration={1}
+                depth={112}
+                tilt={idx % 2 === 0 ? 'left' : 'right'}
                 className={`break-inside-avoid p-6 sm:p-7 transition-transform duration-300 hover:rotate-0 border-2 ${rotateClass} ${
                   isTealPoster
                     ? 'bg-[#F0A87A] text-[#FBF3E8] border-[#FBF3E8]/35'
@@ -127,13 +136,18 @@ export default function ReviewsSection({ reviews, loading }) {
                   </div>
                 </div>
 
-                <blockquote
+                <ScrollItem
+                  as="blockquote"
+                  delay={(idx % 3) * 0.12 + 0.16}
+                  duration={0.72}
+                  depth={24}
+                  tilt="none"
                   className={`text-sm leading-relaxed tracking-wide font-mono ${
                     isTealPoster ? 'text-[#FBF3E8]' : 'text-[#3F1D38]'
                   }`}
                 >
                   &ldquo;{review.comment}&rdquo;
-                </blockquote>
+                </ScrollItem>
 
                 <footer
                   className={`mt-6 pt-4 border-t flex items-center justify-between gap-2 text-[11px] uppercase tracking-widest ${
@@ -161,14 +175,20 @@ export default function ReviewsSection({ reviews, loading }) {
                     {review.serviceName}
                   </span>
                 </footer>
-              </article>
+              </ScrollItem>
             );
           })}
         </div>
       )}
 
+      <AnimatePresence initial={false}>
       {showForm && (
-        <form
+        <motion.form
+          initial={{ opacity: 0, y: 36, rotateX: 12, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 24, rotateX: -8, scale: 0.98 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformPerspective: 1000, transformOrigin: 'top center' }}
           onSubmit={handleSubmit}
           className="mt-12 bg-[#FBF3E8] text-[#3F1D38] border-2 border-[#F0A87A] p-7 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl"
         >
@@ -288,8 +308,9 @@ export default function ReviewsSection({ reviews, loading }) {
               {submitting ? 'POSTING NOTE...' : 'SUBMIT REVIEW'}
             </button>
           </div>
-        </form>
+        </motion.form>
       )}
+      </AnimatePresence>
     </ScrollReveal>
   );
 }

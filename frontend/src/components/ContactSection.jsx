@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { api, getErrorMessage } from '../api/client';
 import { useFittingBag } from '../context/FittingBagContext';
 import ScrollReveal from './ScrollReveal';
+import ScrollItem from './ScrollItem';
 
 export default function ContactSection({ services = [] }) {
   const { items } = useFittingBag();
@@ -59,7 +60,7 @@ export default function ContactSection({ services = [] }) {
   return (
     <ScrollReveal as="section" id="contact" className="py-20 sm:py-28 px-5 sm:px-8 bg-[#FBF3E8] text-[#3F1D38]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-5 space-y-6">
+        <ScrollItem as="div" depth={52} tilt="left" className="lg:col-span-5 space-y-6">
           <span className="inline-block bg-[#F0A87A] text-[#FBF3E8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest">
             05 // APPOINTMENTS
           </span>
@@ -72,7 +73,7 @@ export default function ContactSection({ services = [] }) {
             one-on-one measurement session at our studio.
           </p>
 
-          <div className="bg-[#3F1D38] text-[#FBF3E8] p-6 space-y-4 text-xs tracking-widest uppercase border-2 border-[#3F1D38]">
+          <ScrollItem as="div" delay={0.1} depth={36} tilt="right" className="bg-[#3F1D38] text-[#FBF3E8] p-6 space-y-4 text-xs tracking-widest uppercase border-2 border-[#3F1D38]">
             <div>
               <p className="inline-block bg-[#F0A87A] text-[#FBF3E8] px-2 py-0.5 text-[10px] font-bold">
                 STUDIO
@@ -91,8 +92,9 @@ export default function ContactSection({ services = [] }) {
               </p>
               <p className="mt-1.5 font-bold text-[#FBF3E8] tabular-nums">+94 76 613 2982</p>
             </div>
-          </div>
+          </ScrollItem>
 
+          <ScrollItem as="div" delay={0.18} depth={24} tilt="left" className="inline-block">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -102,9 +104,13 @@ export default function ContactSection({ services = [] }) {
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>MESSAGE ON WHATSAPP</span>
           </a>
-        </div>
+          </ScrollItem>
+        </ScrollItem>
 
-        <form
+        <ScrollItem
+          as="form"
+          depth={88}
+          tilt="right"
           onSubmit={handleSubmit}
           className="lg:col-span-7 bg-[#FBF3E8] border-2 border-[#3F1D38] p-7 sm:p-10 space-y-5"
         >
@@ -268,7 +274,7 @@ export default function ContactSection({ services = [] }) {
           >
             {submitting ? 'SENDING ENQUIRY...' : 'SEND FITTING ENQUIRY'}
           </button>
-        </form>
+        </ScrollItem>
       </div>
     </ScrollReveal>
   );

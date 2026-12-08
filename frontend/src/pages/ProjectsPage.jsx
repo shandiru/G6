@@ -7,6 +7,7 @@ import { api } from '../api/client';
 import BoutiqueImage from '../components/BoutiqueImage';
 import DetailBadge from '../components/DetailBadge';
 import PageTitle from '../components/PageTitle';
+import ScrollItem from '../components/ScrollItem';
 import { SAMPLE_PROJECTS, SAMPLE_SERVICES } from '../data/sampleShowcase';
 
 export default function ProjectsPage() {
@@ -168,12 +169,12 @@ export default function ProjectsPage() {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {projects.map((project, idx) => (
-                <motion.div
+                <ScrollItem
+                  as="div"
                   key={project._id || project.slug}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
+                  depth={88}
+                  tilt={idx % 2 === 0 ? 'left' : 'right'}
+                  delay={(idx % 3) * 0.1}
                   className={idx % 3 === 1 ? 'lg:mt-10' : ''}
                 >
                   <Link to={`/projects/${project.slug}`} className="group block space-y-4">
@@ -205,7 +206,7 @@ export default function ProjectsPage() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </ScrollItem>
               ))}
             </div>
 

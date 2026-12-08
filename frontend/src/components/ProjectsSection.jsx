@@ -23,6 +23,7 @@ export default function ProjectsSection({ projects, loading, error }) {
   return (
     <ScrollReveal as="section" className="py-20 sm:py-28 px-5 sm:px-8 border-b-2 border-[#3F1D38] bg-[#FBF3E8]">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+        <ScrollItem as="div" depth={28} tilt="left">
         <div>
           <span className="inline-block bg-[#F0A87A] text-[#FBF3E8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest">
             03 // ARCHIVE INVENTORY
@@ -31,13 +32,16 @@ export default function ProjectsSection({ projects, loading, error }) {
             RECENT GARMENTS
           </h2>
         </div>
+        </ScrollItem>
 
+        <ScrollItem as="div" delay={0.14} depth={24} tilt="right" className="self-start sm:self-auto">
         <Link
           to="/projects"
           className="text-xs font-bold uppercase tracking-widest text-[#3F1D38] border-b-2 border-[#F0A87A] pb-0.5 hover:bg-[#F0A87A] hover:text-[#FBF3E8] hover:px-2 hover:line-through decoration-2 self-start sm:self-auto transition-all"
         >
           FULL LOOKBOOK ARCHIVE
         </Link>
+        </ScrollItem>
       </div>
 
       {loading && (

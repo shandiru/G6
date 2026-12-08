@@ -7,6 +7,7 @@ import { api } from '../api/client';
 import BoutiqueImage from '../components/BoutiqueImage';
 import DetailBadge from '../components/DetailBadge';
 import PageTitle from '../components/PageTitle';
+import ScrollItem from '../components/ScrollItem';
 import { useFittingBag } from '../context/FittingBagContext';
 import { SAMPLE_SERVICES } from '../data/sampleShowcase';
 
@@ -91,12 +92,12 @@ export default function ServicesPage() {
               const isLowered = idx % 2 === 1;
 
               return (
-                <motion.article
+                <ScrollItem
+                  as="article"
                   key={service._id || service.slug}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
+                  depth={88}
+                  tilt={idx % 2 === 0 ? 'left' : 'right'}
+                  delay={(idx % 3) * 0.1}
                   className={`group flex flex-col justify-between border-2 border-[#3F1D38] ${
                     isLowered
                       ? 'md:mt-14 lg:mt-16 bg-[#3F1D38] text-[#FBF3E8]'
@@ -202,7 +203,7 @@ export default function ServicesPage() {
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   </div>
-                </motion.article>
+                </ScrollItem>
               );
             })}
           </div>

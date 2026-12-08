@@ -13,7 +13,7 @@ export default function HeroSection() {
           BESPOKE WOMEN&apos;S ATELIER
         </ScrollItem>
 
-        <ScrollItem as="h1" depth={56} tilt="left" duration={1} className="font-display text-7xl sm:text-8xl xl:text-9xl uppercase text-[#3F1D38] tracking-tighter leading-[0.85]">
+        <ScrollItem as="h1" depth={56} tilt="left" duration={1} className="font-display w-full max-w-full text-[clamp(2.875rem,5vw,6rem)] uppercase text-[#3F1D38] tracking-[-0.04em] leading-[0.96]">
           BESPOKE
           <br />
           TAILORING

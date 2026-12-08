@@ -135,7 +135,7 @@ export default function Footer() {
       </div>
 
       <div className="pt-8 overflow-hidden select-none">
-        <p className="font-display text-[13vw] sm:text-[14vw] uppercase text-[#FBF3E8]/15 leading-[0.82] tracking-tighter whitespace-nowrap">
+        <p className="font-display text-[clamp(2rem,9vw,11rem)] uppercase text-[#FBF3E8]/15 leading-[0.96] tracking-[-0.03em] whitespace-nowrap">
           G6 CREATIONS
         </p>
       </div>

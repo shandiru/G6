@@ -100,18 +100,25 @@ export function createApp(env) {
 }
 
 const isMainModule = process.argv[1] === fileURLToPath(import.meta.url);
-export async function startServer() {
+export function startServer() {
   const env = loadEnv();
-  await connectDB(env.mongoUri);
   const app = createApp(env);
-  return app.listen(env.port, () => {
+  const server = app.listen(env.port, () => {
     console.log(`G6 Creations API listening on port ${env.port}`);
   });
+
+  connectDB(env.mongoUri).catch((err) => {
+    console.error('MongoDB connection failed after the API started:', err);
+  });
+
+  return server;
 }
 
 if (isMainModule) {
-  startServer().catch((err) => {
+  try {
+    startServer();
+  } catch (err) {
     console.error('Failed to start G6 Creations API:', err);
     process.exit(1);
-  });
+  }
 }

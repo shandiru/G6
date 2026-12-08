@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.local
+.env.production
+
+# Build outputs
+dist/
+build/
+
+# Uploaded user photos (keep folder structure only)
+backend/uploads/services/*
+!backend/uploads/services/.gitkeep
+backend/uploads/projects/*
+!backend/uploads/projects/.gitkeep
+
+# OS & logs
+.DS_Store
+*.log
